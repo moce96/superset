@@ -16,9 +16,10 @@
 # under the License.
 
 import logging
+import json
 from typing import Optional
 
-from flask import flash, g, redirect
+from flask import flash, g, redirect, request
 from flask_appbuilder import expose
 from flask_appbuilder._compat import as_unicode
 from flask_appbuilder.const import LOGMSG_ERR_SEC_NO_REGISTER_HASH
@@ -37,9 +38,22 @@ class SupersetAuthView(BaseSupersetView, AuthView):
     @expose("/")
     @no_cache
     def login(self, provider: Optional[str] = None) -> WerkzeugResponse:
+        # 打印请求信息
+        print(f"\n🔍 [DEBUG] login() called with provider: {provider}")
+        print(f"🔍 [DEBUG] Current user: {g.user}")
+        print(f"🔍 [DEBUG] Request URL: {request.url}")
+        print(f"🔍 [DEBUG] Request headers: {dict(request.headers)}")
+
+        # 打印 Flask 的 g 对象内容（可选）
+        if hasattr(g, "user"):
+            print(f"🔍 [DEBUG] g.user details: is_authenticated={g.user.is_authenticated}")
+
         if g.user is not None and g.user.is_authenticated:
+            logger.info("User already authenticated, redirecting to index")
+            print("🔍 [DEBUG] User is already authenticated, redirecting...")
             return redirect(self.appbuilder.get_url_for_index)
 
+        print("🔍 [DEBUG] Rendering login template...")
         return super().render_app_template()
 
 

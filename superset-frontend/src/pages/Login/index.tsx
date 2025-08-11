@@ -84,6 +84,7 @@ export default function Login() {
     bootstrapData.common.conf.AUTH_USER_REGISTRATION;
 
   const onFinish = (values: LoginForm) => {
+    console.log('🚀 ~ onFinish ~ values:', values);
     setLoading(true);
     SupersetClient.postForm('/login/', values, '').finally(() => {
       setLoading(false);
@@ -180,7 +181,7 @@ export default function Login() {
                 label={<StyledLabel>{t('Password:')}</StyledLabel>}
                 name="password"
                 rules={[
-                  { required: true, message: t('Please enter your password') },
+                  { required: true, message: t('Please enter your password1') },
                 ]}
               >
                 <Input.Password
@@ -203,16 +204,15 @@ export default function Login() {
                   >
                     {t('Sign in')}
                   </Button>
-                  {authRegistration && (
-                    <Button
-                      block
-                      type="default"
-                      href="/register/"
-                      data-test="register-button"
-                    >
-                      {t('Register')}
-                    </Button>
-                  )}
+
+                  <Button
+                    block
+                    type="default"
+                    href="/register/"
+                    data-test="register-button"
+                  >
+                    {t('Register')}
+                  </Button>
                 </Flex>
               </Form.Item>
             </Form>

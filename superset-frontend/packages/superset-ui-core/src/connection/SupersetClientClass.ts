@@ -117,7 +117,10 @@ export default class SupersetClientClass {
 
   async postForm(url: string, payload: Record<string, any>, target = '_blank') {
     if (url) {
-      await this.ensureAuth();
+      console.log('🚀 ~ SupersetClientClass ~ postForm ~ url:', url);
+
+      const res = await this.ensureAuth();
+      console.log('🚀 ~ SupersetClientClass ~ postForm ~ res:', res);
       const hiddenForm = document.createElement('form');
       hiddenForm.action = url;
       hiddenForm.method = 'POST';
@@ -126,6 +129,10 @@ export default class SupersetClientClass {
         ...payload,
         csrf_token: this.csrfToken!,
       };
+      console.log(
+        '🚀 ~ SupersetClientClass ~ postForm ~ payloadWithToken:',
+        payloadWithToken,
+      );
 
       if (this.guestToken) {
         payloadWithToken.guest_token = this.guestToken;

@@ -49,6 +49,14 @@ superset:
 	# Install node packages
 	cd superset-frontend; npm ci
 
+
+
+flask-app:
+	flask run -p 8088 --with-threads --reload --debugger
+
+node-app:
+	cd superset-frontend; npm run dev-server
+
 update: update-py update-js
 
 update-py:
@@ -90,11 +98,6 @@ py-format: pre-commit
 js-format:
 	cd superset-frontend; npm run prettier
 
-flask-app:
-	flask run -p 8088 --with-threads --reload --debugger
-
-node-app:
-	cd superset-frontend; npm run dev-server
 
 build-cypress:
 	cd superset-frontend; npm run build-instrumented
