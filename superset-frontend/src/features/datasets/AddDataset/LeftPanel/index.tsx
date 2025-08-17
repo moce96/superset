@@ -126,12 +126,15 @@ export default function LeftPanel({
 
   const setDatabase = useCallback(
     (db: Partial<DatabaseObject>) => {
+      // console.log('🚀 ~ LeftPanel11 ~ db:', db);
       setDataset({ type: DatasetActionType.SelectDatabase, payload: { db } });
     },
     [setDataset],
   );
   const setCatalog = (catalog: string | null) => {
     if (catalog) {
+      // console.log('🚀 ~ LeftPanel11 ~ catalog:', catalog);
+
       setDataset({
         type: DatasetActionType.SelectCatalog,
         payload: { name: 'catalog', value: catalog },
@@ -140,6 +143,8 @@ export default function LeftPanel({
   };
   const setSchema = (schema: string) => {
     if (schema) {
+      console.log('🚀 ~ LeftPanel113 ~ catalog:', schema);
+
       setDataset({
         type: DatasetActionType.SelectSchema,
         payload: { name: 'schema', value: schema },
@@ -147,6 +152,8 @@ export default function LeftPanel({
     }
   };
   const setTable = (tableName: string) => {
+    console.log('🚀 ~ LeftPanel114 ~ catalog:', tableName);
+
     setDataset({
       type: DatasetActionType.SelectTable,
       payload: { name: 'table_name', value: tableName },

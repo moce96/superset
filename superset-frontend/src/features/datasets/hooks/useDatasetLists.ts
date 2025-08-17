@@ -41,32 +41,40 @@ const useDatasetsList = (
     let results: DatasetObject[] = [];
     let page = 0;
     let count;
+    const maxRetries = 10; // 添加最大重试次数
+    let retryCount = 0;
 
-    // If count is undefined or less than results, we need to
-    // asynchronously retrieve a page of dataset results
     while (count === undefined || results.length < count) {
       const queryParams = rison.encode_uri({ filters, page });
       try {
-        // eslint-disable-next-line no-await-in-loop
         const response = await SupersetClient.get({
           endpoint: `/api/v1/dataset/?q=${queryParams}`,
         });
 
-        // Reassign local count to response's count
         ({ count } = response.json);
-
         const {
           json: { result },
         } = response;
 
         results = [...results, ...result];
-
         page += 1;
+        retryCount = 0; // 重置重试计数
       } catch (error) {
+        retryCount += 1;
         addDangerToast(t('There was an error fetching dataset'));
         logging.error(t('There was an error fetching dataset'), error);
+
+        // 🔧 添加错误退出机制
+        if (retryCount >= maxRetries) {
+          logging.error('Max retries reached, stopping dataset fetch');
+          break; // 退出循环
+        }
+
+        // 🔧 添加延迟避免频繁调用
+        await new Promise(resolve => setTimeout(resolve, 1000));
       }
     }
+    console.log('🚀 ~ useDatasetsList ~ results:', results);
 
     setDatasets(results);
   }, []);

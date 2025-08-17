@@ -171,14 +171,20 @@ export function useTables(options: Params) {
     dbId,
     catalog: catalog || undefined,
   });
+  // console.log('🚀 ~ useTables ~ dbId:', dbId, catalog);
+  // console.log('🚀 ~ useTables ~ currentData:', schemaOptions);
+
   const schemaOptionsMap = useMemo(
     () => new Set(schemaOptions?.map(({ value }) => value)),
     [schemaOptions],
   );
+  // console.log('🚀 ~ useTables ~ schemaOptionsMap:', schemaOptionsMap);
 
   const enabled = Boolean(
     dbId && schema && !isFetching && schemaOptionsMap.has(schema),
   );
+
+  // const enabled = true
 
   const result = useTablesQuery(
     { dbId, catalog, schema, forceRefresh: false },

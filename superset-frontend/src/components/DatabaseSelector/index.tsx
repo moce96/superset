@@ -184,6 +184,7 @@ export function DatabaseSelector({
           if (getDbList) {
             getDbList(result);
           }
+          // console.log('🚀 ~ DatabaseSelector ~ result:', result);
           if (result.length === 0) {
             if (onEmptyResults) onEmptyResults(search);
           }
@@ -202,6 +203,7 @@ export function DatabaseSelector({
             allow_multi_catalog: row.allow_multi_catalog,
             order,
           }));
+          console.log('🚀 ~ DatabaseSelector ~ options:', options);
 
           return {
             data: options,
